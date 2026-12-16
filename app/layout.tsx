@@ -26,10 +26,6 @@ export const metadata: Metadata = {
     description: "Know the market. Move before it does.",
     images: ["/tea.webp"],
   },
-  icons: {
-    icon: "/tea.webp",
-    shortcut: "/tea.webp",
-  },
 };
 
 export default function RootLayout({
