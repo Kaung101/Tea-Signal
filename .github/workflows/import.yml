@@ -1,11 +1,12 @@
-name: Import and photograph Tea Signal
+name: Capture Tea Signal
 on:
+  workflow_dispatch:
   push:
     paths: ['.github/workflows/import.yml']
 permissions:
   contents: write
 jobs:
-  import:
+  screenshots:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -14,26 +15,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify and import source
-        run: |
-          echo '28630a0149b2742a34240dc315836bf3e8c524f29a0cea5f3a250829343f5ad5  Tea-Signal.zip' | sha256sum -c -
-          unzip -q Tea-Signal.zip
-          git rm Tea-Signal.zip
-          sed -i 's/assert.equal(url.protocol, "https:");/if (url.hostname !== "127.0.0.1") assert.equal(url.protocol, "https:");/' scripts/capture-readme.mjs
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .
-          git commit -m 'Publish Tea Signal dashboard, analysis API, documentation and tests'
-          git push
       - name: Build and capture desktop and mobile
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          npm install --save-dev --save-exact playwright@1.56.1
+          git add package.json package-lock.json
+          git diff --cached --quiet || git commit -m 'Sync Linux dependencies and pin Playwright for screenshots'
+          git push
           npm ci
-          npm install --no-save playwright@1.56.1
+          npm test
           npx playwright install chromium
           npx next build --webpack
           npx next start -H 127.0.0.1 -p 3000 &
           curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/ -o /dev/null
           node scripts/capture-readme.mjs http://127.0.0.1:3000
           git add README.md docs/screenshots/tea-*.png
-          git commit -m 'Show real desktop and mobile screenshots in README'
+          git diff --cached --quiet || git commit -m 'Show real desktop and mobile screenshots in README'
           git push
