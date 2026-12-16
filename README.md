@@ -1,4 +1,5 @@
-# Tea Signal
+# Tea Signal 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Tea_Signal-126453?style=for-the-badge&logo=vercel&logoColor=white)](https://tea-signal.vercel.app/)
 
 Tea Signal helps tea shops in Thailand track competitors’ promotions, prices and store openings. It turns news and research into a brief with source links, threat scores and experiments a shop can try.
 
