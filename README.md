@@ -10,7 +10,15 @@ Tea Signal helps tea shops in Thailand track competitors’ promotions, prices a
 4. Open the cited sources behind a signal. Check the publication date, location and offer details before acting on it.
 5. Review the suggested tests and select **Download brief** to save a text report.
 
-<!-- captures -->
+## Screenshots
+
+![Tea Signal dashboard and scan controls](docs/screenshots/tea-desktop.png)
+
+<details><summary>Mobile view</summary>
+
+<img src="docs/screenshots/tea-mobile.png" width="390" alt="Tea Signal on a phone">
+
+</details>
 
 ## How it works
 
